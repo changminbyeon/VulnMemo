@@ -1,28 +1,76 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+    package="com.example.vulnmemo">
 
-    <application
-        android:allowBackup="true"
+    <!-- 인터넷 권한: 설정 화면에서 서버 URL 변경, WebView 로드용 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- 외부 저장소 쓰기 권한 (API 28 이하 대상, API 29는 requestLegacyExternalStorage로 대체) -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+
+    <!-- ???
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
+    -->
+    <application
+        android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.VulnMemo">
+        android:theme="@style/Theme.VulnMemo"
+        android:requestLegacyExternalStorage="true">
+
         <activity
-            android:name=".MainActivity"
-            android:exported="true"
-            android:label="@string/app_name"
-            android:theme="@style/Theme.VulnMemo"
-            android:windowSoftInputMode="adjustResize">
+            android:name=".ui.login.LoginActivity"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!--
+            android:label="@string/app_name"
+            android:theme="@style/Theme.VulnMemo"
+            android:windowSoftInputMode="adjustResize"
+        -->
+
+        <activity
+            android:name=".ui.main.MainActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.memo.MemoActivity"
+            android:exported="true" />
+
+        <activity android:name=".ui.settings.SettingsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.webview.NoticeWebViewActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.deeplink.DeepLinkActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="vulnmemo"
+                    android:host="open"/>
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".service.ExportService"
+            android:exported="true"/>
+
     </application>
 
 </manifest>
