@@ -12,13 +12,22 @@
 /.idea/assetWizardSettings.xml
 .DS_Store
 
-/build/
+build/
 **/build/
 *.apk
 *.ap_
+*.dex
+*.class
 *.aab
 
-/captures
-.externalNativeBuild
-.cxx
+bin/
+gen/
+out/
+
+captures/
+.externalNativeBuild/
+.cxx/
+*.log
+*.jks
+*.keystore
 local.properties
